@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nominatim Search</title>
+</head>
+<body>
+    <h1>Buscar endereço (Nominatim)</h1>
+    <form method="get">
+        <input type="text" name="address" value="{{ query }}" placeholder="Digite o endereço" required>
+        <button type="submit">Buscar</button>
+    </form>
+    {% if result %}
+        <h2>Resultado:</h2>
+        <p><strong>Endereço:</strong> {{ result.display_name }}</p>
+        <p><strong>Latitude:</strong> {{ result.lat }}</p>
+        <p><strong>Longitude:</strong> {{ result.lon }}</p>
+    {% elif query %}
+        <p>Nenhum resultado encontrado.</p>
+    {% endif %}
+</body>
+</html>
